@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Welcome {{ value }}!</h1>
+
+<!-- Feedback Form -->
+<form action="/success.html" method="post" class="box">
+  <div class="input__wrapper">
+    <input style="height:100px;vertical-align:top" type="text" name="feedback" id="feedback" placeholder="Enter your feedback here" class="input__field" required/>
+  </div>
+  <div class="input__wrapper">
+    <input type="submit" class="btn" value="Submit Feedback" />
+  </div>
+</form>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="msg-success">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<hr/>
+
+<h1>Others feedback</h1>
+
+<!-- Feedback Display -->
+<div>
+  {% if feedbacks %}
+    {% for feedback in feedbacks %}
+      <div class="feedback-item">
+        <p>
+          <strong>{{ feedback[2] if feedback[2] else 'Anonymous' }}</strong>
+          <span style="color: #999; font-size: 12px;">
+            {{ feedback[3] if feedback[3] else '' }}
+          </span>
+          <br/>
+          {{ feedback[1] }}
+        </p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="text-align: center; color: #999; padding: 20px;">
+      No feedback yet. Be the first to share!
+    </p>
+  {% endif %}
+</div>
+{% endblock %}
